@@ -10,6 +10,9 @@ import Footer from "./components/Footer";
 import Catalogo from "./pages/usuario/Catalogo";
 import DetalleProducto from "./pages/usuario/DetalleProducto";
 import Favoritos from "./pages/usuario/Favoritos";
+import Login from "./pages/usuario/Login";
+import Carrito from "./pages/usuario/Carrito";
+import Administracion from "./pages/admin/Administracion";
 
 import "./App.css";
 
@@ -166,8 +169,14 @@ function PaginaFavoritos() {
   );
 }
 
-function Administracion() {
-  return <h1>Panel de administración</h1>;
+function PaginaCarrito() {
+  return (
+    <>
+      <Header />
+      <Carrito />
+      <Footer />
+    </>
+  );
 }
 
 function App() {
@@ -180,6 +189,9 @@ function App() {
         <Route path="/ofertas" element={<PaginaOfertas />} />
         <Route path="/favoritos" element={<PaginaFavoritos />} />
         <Route path="/producto/:id" element={<PaginaDetalle />} />
+
+        <Route path="/login" element={<Login />} />
+        <Route path="/carrito" element={<PaginaCarrito />} />
         <Route path="/admin" element={<Administracion />} />
       </Routes>
     </BrowserRouter>
