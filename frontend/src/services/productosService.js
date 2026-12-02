@@ -1,7 +1,6 @@
 
 const API_URL = "http://localhost:3001/api/productos";
 
-
 // Obtener productos con filtros opcionales
 export async function obtenerProductos(filtros = {}) {
     try {
@@ -19,6 +18,10 @@ export async function obtenerProductos(filtros = {}) {
             parametros.append("talle", filtros.talle);
         }
 
+        if (filtros.deporte) {
+            parametros.append("deporte", filtros.deporte);
+        }
+
         const query = parametros.toString();
         const url = query ? `${API_URL}?${query}` : API_URL;
 
@@ -34,7 +37,6 @@ export async function obtenerProductos(filtros = {}) {
         throw error;
     }
 }
-
 
 // Obtener el detalle de un producto
 export async function obtenerProductoPorId(id) {

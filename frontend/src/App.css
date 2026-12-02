@@ -1,9 +1,10 @@
+
 .inicio {
   width: 100%;
   background: #fff;
 }
 
-/* Marcas */
+/* MARCAS */
 .marcas {
   width: 100%;
   min-height: 48px;
@@ -24,54 +25,54 @@
   letter-spacing: -1px;
 }
 
-/* Categorías */
+/* ACTIVIDADES DEPORTIVAS */
 .categorias {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  padding: 10px 18px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0;
+  padding: 20px 15px;
+  margin: 10px 18px;
+  background: #f1eeee;
 }
 
-.categoria-card {
-  min-height: 170px;
-  border-radius: 7px;
-  overflow: hidden;
+.actividad-card {
+  min-height: 95px;
   display: flex;
-  align-items: flex-start;
-  justify-content: flex-end;
-  padding: 15px;
-  background: linear-gradient(135deg, #333, #999);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: #111;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
-.categoria-hombres {
-  background: linear-gradient(135deg, #171717, #666);
+.actividad-card svg {
+  color: #111;
+  transition: color 0.2s ease, transform 0.2s ease;
 }
 
-.categoria-mujeres {
-  background: linear-gradient(135deg, #555, #aaa);
-}
-
-.categoria-ninos {
-  background: linear-gradient(135deg, #ddd, #888);
-}
-
-.categoria-contenido {
-  text-align: right;
-  color: #fff;
-}
-
-.categoria-contenido h2 {
-  color: inherit;
-  font-size: 23px;
-  margin-bottom: 3px;
-}
-
-.categoria-contenido a {
+.actividad-card span {
+  color: #111;
   font-size: 12px;
-  color: inherit;
+  font-weight: 700;
+  text-align: center;
 }
 
-/* Combos */
+.actividad-card:hover {
+  background: #e2dddd;
+}
+
+.actividad-card:hover svg,
+.actividad-card:hover span {
+  color: #d71920;
+}
+
+.actividad-card:hover svg {
+  transform: translateY(-3px);
+}
+
+/* COMBOS - SE CONSERVA PARA MÁS ADELANTE */
 .seccion-combos {
   padding: 12px 18px 30px;
 }
@@ -123,21 +124,31 @@
   color: #ed343b;
 }
 
-/* Adaptación a pantallas pequeñas */
+/* ADAPTACIÓN A PANTALLAS PEQUEÑAS */
+@media (max-width: 900px) {
+  .categorias {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 768px) {
   .marcas {
     justify-content: flex-start;
   }
 
-  .categorias {
-    grid-template-columns: 1fr;
-  }
-
-  .categoria-card {
-    min-height: 140px;
-  }
-
   .combos-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .categorias {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 10px;
+    padding: 12px 5px;
+  }
+
+  .actividad-card {
+    min-height: 85px;
   }
 }

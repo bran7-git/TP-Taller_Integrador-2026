@@ -13,7 +13,9 @@ async function listarProductos(req, res) {
         if (req.query.marca) {
             filtros.marca = String(req.query.marca);
         }
-
+        if (req.query.deporte) {
+            filtros.deporte = String(req.query.deporte);
+        }
         if (req.query.talle !== undefined) {
             const talle = Number(req.query.talle);
 

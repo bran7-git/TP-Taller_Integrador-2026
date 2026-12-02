@@ -5,6 +5,7 @@ CREATE TABLE productos (
     descripcion TEXT,
     precio NUMERIC(12, 2) NOT NULL CHECK (precio >= 0),
     imagen_url TEXT,
+    deporte VARCHAR(40),
     activo BOOLEAN NOT NULL DEFAULT TRUE,
     creado_en TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );

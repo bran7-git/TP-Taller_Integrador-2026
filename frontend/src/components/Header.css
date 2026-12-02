@@ -1,4 +1,7 @@
+
 .header {
+    position: relative;
+    z-index: 100;
     width: 100%;
     min-height: 105px;
     padding: 12px 45px;
@@ -31,7 +34,8 @@
     flex-wrap: wrap;
 }
 
-.header-nav a {
+.header-nav > a,
+.header-dropdown-trigger {
     color: #222222;
     text-decoration: none;
     font-size: 13px;
@@ -39,9 +43,101 @@
     transition: color 0.2s ease;
 }
 
-.header-nav a:hover {
-    color: #777777;
+.header-nav > a:hover,
+.header-dropdown:hover .header-dropdown-trigger {
+    color: #d71920;
 }
+
+/* MENÚ DESPLEGABLE */
+
+.header-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 40px;
+}
+
+.header-dropdown-trigger {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    outline-offset: 5px;
+}
+
+.dropdown-flecha {
+    font-size: 16px;
+    transition: transform 0.2s ease;
+}
+
+.header-dropdown:hover .dropdown-flecha,
+.header-dropdown:focus-within .dropdown-flecha {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    width: 680px;
+    padding: 20px;
+    background: #f1eeee;
+    border: 1px solid #e5e5e5;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.header-dropdown:hover .dropdown-menu,
+.header-dropdown:focus-within .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
+
+.dropdown-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 10px 5px;
+}
+
+.dropdown-item {
+    min-height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: #111111;
+    text-decoration: none;
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.dropdown-item svg {
+    color: inherit;
+    transition: transform 0.2s ease;
+}
+
+.dropdown-item span {
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.dropdown-item:hover {
+    color: #d71920;
+    background: #e7e2e2;
+}
+
+.dropdown-item:hover svg {
+    transform: translateY(-3px);
+}
+
+/* ICONOS DEL ENCABEZADO */
 
 .header-actions {
     display: flex;
@@ -61,6 +157,8 @@
     transform: scale(1.12);
 }
 
+/* RESPONSIVE */
+
 @media (max-width: 1050px) {
     .header {
         flex-wrap: wrap;
@@ -72,6 +170,10 @@
         order: 3;
         width: 100%;
     }
+
+    .dropdown-menu {
+        width: min(680px, 90vw);
+    }
 }
 
 @media (max-width: 600px) {
@@ -79,7 +181,12 @@
         gap: 14px;
     }
 
-    .header-nav a {
+    .header-nav > a,
+    .header-dropdown-trigger {
         font-size: 12px;
+    }
+
+    .dropdown-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }

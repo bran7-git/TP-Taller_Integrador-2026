@@ -1,13 +1,15 @@
 
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useParams } from "react-router-dom";
 
 import Header from "./components/Header";
 import Banner from "./components/Banner";
 import ProductosDestacados from "./components/ProductosDestacados";
+import Ofertas from "./components/Ofertas";
 import Footer from "./components/Footer";
 
 import Catalogo from "./pages/usuario/Catalogo";
 import DetalleProducto from "./pages/usuario/DetalleProducto";
+import Favoritos from "./pages/usuario/Favoritos";
 
 import "./App.css";
 
@@ -32,28 +34,33 @@ function Marcas() {
   );
 }
 
-function Categorias() {
-  const categorias = [
-    { nombre: "Hombres", clase: "categoria-hombres" },
-    { nombre: "Mujeres", clase: "categoria-mujeres" },
-    { nombre: "Niños", clase: "categoria-ninos" },
-  ];
-
+function Combos() {
   return (
-    <section className="categorias">
-      {categorias.map((categoria) => (
-        <article
-          className={`categoria-card ${categoria.clase}`}
-          key={categoria.nombre}
-        >
-          <div className="categoria-contenido">
-            <h2>{categoria.nombre}</h2>
-            <a href={`/${categoria.nombre.toLowerCase()}`}>
-              Ver más →
-            </a>
-          </div>
+    <section className="seccion-combos">
+      <div className="seccion-titulo">
+        <h2>Combos</h2>
+        <a href="/combos">Ver todo →</a>
+      </div>
+
+      <div className="combos-grid">
+        <article className="combo-card">
+          <span>Combo 1</span>
+          <h3>Zapatillas y accesorios</h3>
+          <strong>Próximamente</strong>
         </article>
-      ))}
+
+        <article className="combo-card">
+          <span>Combo 2</span>
+          <h3>Elegí tu estilo</h3>
+          <strong>Próximamente</strong>
+        </article>
+
+        <article className="combo-card">
+          <span>Combo 3</span>
+          <h3>Combiná tus favoritos</h3>
+          <strong>Próximamente</strong>
+        </article>
+      </div>
     </section>
   );
 }
@@ -66,37 +73,21 @@ function Inicio() {
       <main className="inicio">
         <Banner />
         <Marcas />
-        <Categorias />
         <ProductosDestacados />
-
-        <section className="seccion-combos">
-          <div className="seccion-titulo">
-            <h2>Combos</h2>
-            <a href="/combos">Ver todo →</a>
-          </div>
-
-          <div className="combos-grid">
-            <article className="combo-card">
-              <span>Combo 1</span>
-              <h3>Zapatillas y accesorios</h3>
-              <strong>Próximamente</strong>
-            </article>
-
-            <article className="combo-card">
-              <span>Combo 2</span>
-              <h3>Elegí tu estilo</h3>
-              <strong>Próximamente</strong>
-            </article>
-
-            <article className="combo-card">
-              <span>Combo 3</span>
-              <h3>Combiná tus favoritos</h3>
-              <strong>Próximamente</strong>
-            </article>
-          </div>
-        </section>
+        <Ofertas />
+        <Combos />
       </main>
 
+      <Footer />
+    </>
+  );
+}
+
+function PaginaOfertas() {
+  return (
+    <>
+      <Header />
+      <Ofertas />
       <Footer />
     </>
   );
@@ -112,11 +103,64 @@ function PaginaCatalogo() {
   );
 }
 
+function PaginaDeporte() {
+  const { deporte } = useParams();
+
+  const deportes = {
+    basquet: "Básquet",
+    futbol: "Fútbol",
+    gym: "Gym",
+    "ping-pong": "Ping Pong",
+    ciclismo: "Ciclismo",
+    tenis: "Tenis",
+    boxeo: "Boxeo",
+    rugby: "Rugby",
+    handball: "Handball",
+    hockey: "Hockey",
+    golf: "Golf",
+    running: "Running",
+    voley: "Vóley",
+    padel: "Pádel",
+  };
+
+  const nombreDeporte = deportes[deporte];
+
+  if (!nombreDeporte) {
+    return (
+      <>
+        <Header />
+        <main className="catalogo">
+          <h1>Actividad no encontrada</h1>
+        </main>
+        <Footer />
+      </>
+    );
+  }
+
+  return (
+    <>
+      <Header />
+      <Catalogo deporte={nombreDeporte} />
+      <Footer />
+    </>
+  );
+}
+
 function PaginaDetalle() {
   return (
     <>
       <Header />
       <DetalleProducto />
+      <Footer />
+    </>
+  );
+}
+
+function PaginaFavoritos() {
+  return (
+    <>
+      <Header />
+      <Favoritos />
       <Footer />
     </>
   );
@@ -132,6 +176,9 @@ function App() {
       <Routes>
         <Route path="/" element={<Inicio />} />
         <Route path="/productos" element={<PaginaCatalogo />} />
+        <Route path="/deportes/:deporte" element={<PaginaDeporte />} />
+        <Route path="/ofertas" element={<PaginaOfertas />} />
+        <Route path="/favoritos" element={<PaginaFavoritos />} />
         <Route path="/producto/:id" element={<PaginaDetalle />} />
         <Route path="/admin" element={<Administracion />} />
       </Routes>

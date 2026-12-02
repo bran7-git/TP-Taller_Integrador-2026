@@ -3,7 +3,7 @@ const pool = require("../db/database");
 
 // Obtener productos activos con filtros opcionales
 async function obtenerProductos(filtros = {}) {
-    const { buscar, marca, talle } = filtros;
+    const { buscar, marca, talle, deporte } = filtros;
 
     const condiciones = ["p.activo = TRUE"];
     const valores = [];
@@ -34,6 +34,11 @@ async function obtenerProductos(filtros = {}) {
         `);
     }
 
+    if (deporte) {
+        valores.push(deporte);
+        condiciones.push(`p.deporte ILIKE $${valores.length}`);
+    }
+
     const consulta = `
         SELECT
             p.id,
@@ -41,7 +46,8 @@ async function obtenerProductos(filtros = {}) {
             p.marca,
             p.descripcion,
             p.precio,
-            p.imagen_url
+            p.imagen_url,
+            p.deporte
         FROM productos p
         WHERE ${condiciones.join(" AND ")}
         ORDER BY p.id
@@ -56,7 +62,7 @@ async function obtenerProductoPorId(id) {
     const resultado = await pool.query(
         `SELECT
             id, nombre, marca, descripcion,
-            precio, imagen_url
+            precio, imagen_url, deporte
          FROM productos
          WHERE id = $1 AND activo = TRUE`,
         [id]
@@ -67,14 +73,14 @@ async function obtenerProductoPorId(id) {
 
 // Crear un producto
 async function crearProducto(producto) {
-    const { nombre, marca, descripcion, precio, imagen_url } = producto;
+    const { nombre, marca, descripcion, precio, imagen_url, deporte } = producto;
 
     const resultado = await pool.query(
         `INSERT INTO productos
-            (nombre, marca, descripcion, precio, imagen_url)
-         VALUES ($1, $2, $3, $4, $5)
+            (nombre, marca, descripcion, precio, imagen_url, deporte)
+         VALUES ($1, $2, $3, $4, $5, $6)
          RETURNING *`,
-        [nombre, marca, descripcion || null, precio, imagen_url || null]
+        [nombre, marca, descripcion || null, precio, imagen_url || null, deporte || null]
     );
 
     return resultado.rows[0];
@@ -82,7 +88,7 @@ async function crearProducto(producto) {
 
 // Editar un producto activo
 async function editarProducto(id, producto) {
-    const { nombre, marca, descripcion, precio, imagen_url } = producto;
+    const { nombre, marca, descripcion, precio, imagen_url, deporte } = producto;
 
     const resultado = await pool.query(
         `UPDATE productos
@@ -90,10 +96,11 @@ async function editarProducto(id, producto) {
              marca = $2,
              descripcion = $3,
              precio = $4,
-             imagen_url = $5
-         WHERE id = $6 AND activo = TRUE
+             imagen_url = $5,
+             deporte = $6
+         WHERE id = $7 AND activo = TRUE
          RETURNING *`,
-        [nombre, marca, descripcion || null, precio, imagen_url || null, id]
+        [nombre, marca, descripcion || null, precio, imagen_url || null, deporte || null, id]
     );
 
     return resultado.rows[0] || null;

@@ -4,11 +4,20 @@ import { Link } from "react-router-dom";
 import { obtenerProductos } from "../../services/productosService";
 import "./Catalogo.css";
 
-function Catalogo() {
+function Catalogo({ deporte = "" }) {
     const [productos, setProductos] = useState([]);
     const [busqueda, setBusqueda] = useState("");
     const [marca, setMarca] = useState("");
     const [talle, setTalle] = useState("");
+
+    const [favoritos, setFavoritos] = useState(() => {
+        try {
+            return JSON.parse(localStorage.getItem("favoritos") || "[]");
+        } catch {
+            return [];
+        }
+    });
+
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
 
@@ -19,7 +28,7 @@ function Catalogo() {
 
             const datos = await obtenerProductos(filtros);
             setProductos(datos);
-        } catch (error) {
+        } catch {
             setError("No se pudieron cargar los productos.");
         } finally {
             setCargando(false);
@@ -27,8 +36,8 @@ function Catalogo() {
     }
 
     useEffect(() => {
-        cargarProductos();
-    }, []);
+        cargarProductos({ deporte });
+    }, [deporte]);
 
     function buscarProductos(evento) {
         evento.preventDefault();
@@ -36,7 +45,8 @@ function Catalogo() {
         cargarProductos({
             buscar: busqueda.trim(),
             marca,
-            talle
+            talle,
+            deporte
         });
     }
 
@@ -44,13 +54,33 @@ function Catalogo() {
         setBusqueda("");
         setMarca("");
         setTalle("");
-        cargarProductos();
+
+        cargarProductos({ deporte });
+    }
+
+    function alternarFavorito(producto) {
+        setFavoritos((actuales) => {
+            const existe = actuales.some(
+                (item) => item.id === producto.id
+            );
+
+            const actualizados = existe
+                ? actuales.filter((item) => item.id !== producto.id)
+                : [...actuales, producto];
+
+            localStorage.setItem(
+                "favoritos",
+                JSON.stringify(actualizados)
+            );
+
+            return actualizados;
+        });
     }
 
     return (
         <main className="catalogo">
             <div className="catalogo-encabezado">
-                <h1>Todos los productos</h1>
+                <h1>{deporte ? `Zapatillas para ${deporte}` : "Todos los productos"}</h1>
                 <p>Encontrá tus zapatillas favoritas</p>
             </div>
 
@@ -113,32 +143,61 @@ function Catalogo() {
 
             {!cargando && !error && productos.length > 0 && (
                 <section className="catalogo-grid">
-                    {productos.map((producto) => (
-                        <article className="catalogo-card" key={producto.id}>
-                            <div className="catalogo-imagen">
-                                <span>Imagen no disponible</span>
-                            </div>
+                    {productos.map((producto) => {
+                        const esFavorito = favoritos.some(
+                            (item) => item.id === producto.id
+                        );
 
-                            <div className="catalogo-info">
-                                <p className="catalogo-marca">
-                                    {producto.marca}
-                                </p>
+                        return (
+                            <article className="catalogo-card" key={producto.id}>
+                                <div className="catalogo-imagen">
+                                    {producto.imagen_url ? (
+                                        <img
+                                            src={producto.imagen_url}
+                                            alt={`${producto.marca} ${producto.nombre}`}
+                                        />
+                                    ) : (
+                                        <span>Imagen no disponible</span>
+                                    )}
 
-                                <h2>{producto.nombre}</h2>
+                                    <button
+                                        type="button"
+                                        className={`boton-favorito ${
+                                            esFavorito ? "favorito-activo" : ""
+                                        }`}
+                                        onClick={() => alternarFavorito(producto)}
+                                        aria-label={
+                                            esFavorito
+                                                ? "Quitar de favoritos"
+                                                : "Agregar a favoritos"
+                                        }
+                                        aria-pressed={esFavorito}
+                                    >
+                                        {esFavorito ? "♥" : "♡"}
+                                    </button>
+                                </div>
 
-                                <p className="catalogo-precio">
-                                    ${Number(producto.precio).toLocaleString("es-AR")}
-                                </p>
+                                <div className="catalogo-info">
+                                    <p className="catalogo-marca">
+                                        {producto.marca}
+                                    </p>
 
-                                <Link
-                                    to={`/producto/${producto.id}`}
-                                    className="catalogo-boton"
-                                >
-                                    Ver producto
-                                </Link>
-                            </div>
-                        </article>
-                    ))}
+                                    <h2>{producto.nombre}</h2>
+
+                                    <p className="catalogo-precio">
+                                        ${Number(producto.precio).toLocaleString("es-AR")}
+                                    </p>
+
+                                    <Link
+                                        to={`/producto/${producto.id}`}
+                                        className="catalogo-boton"
+                                    >
+                                        Ver producto
+                                    </Link>
+                                </div>
+                            </article>
+                        );
+                    })}
                 </section>
             )}
         </main>
