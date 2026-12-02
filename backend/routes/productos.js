@@ -1,16 +1,44 @@
-
 const express = require("express");
 const router = express.Router();
 
 const productosController = require("../controllers/productosController");
+const {
+    verificarToken,
+    verificarAdmin
+} = require("../middlewares/authMiddleware");
 
-// Obtener todos los productos y aplicar filtros
+// Consultas públicas del catálogo
 router.get("/", productosController.listarProductos);
-
-// Obtener stock por talle de un producto
 router.get("/:id/stock", productosController.consultarStock);
-
-// Obtener un producto por su ID
 router.get("/:id", productosController.detalleProducto);
+
+// Operaciones exclusivas del administrador
+router.post(
+    "/",
+    verificarToken,
+    verificarAdmin,
+    productosController.crearProducto
+);
+
+router.put(
+    "/:id/stock",
+    verificarToken,
+    verificarAdmin,
+    productosController.modificarStock
+);
+
+router.put(
+    "/:id",
+    verificarToken,
+    verificarAdmin,
+    productosController.editarProducto
+);
+
+router.patch(
+    "/:id",
+    verificarToken,
+    verificarAdmin,
+    productosController.desactivarProducto
+);
 
 module.exports = router;

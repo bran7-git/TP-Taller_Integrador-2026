@@ -51,7 +51,7 @@ async function obtenerProductos(filtros = {}) {
     return resultado.rows;
 }
 
-// Obtener detalle de un producto
+// Obtener detalle de un producto activo
 async function obtenerProductoPorId(id) {
     const resultado = await pool.query(
         `SELECT
@@ -65,24 +65,100 @@ async function obtenerProductoPorId(id) {
     return resultado.rows[0] || null;
 }
 
-// Obtener stock de un producto por talle
+// Crear un producto
+async function crearProducto(producto) {
+    const { nombre, marca, descripcion, precio, imagen_url } = producto;
+
+    const resultado = await pool.query(
+        `INSERT INTO productos
+            (nombre, marca, descripcion, precio, imagen_url)
+         VALUES ($1, $2, $3, $4, $5)
+         RETURNING *`,
+        [nombre, marca, descripcion || null, precio, imagen_url || null]
+    );
+
+    return resultado.rows[0];
+}
+
+// Editar un producto activo
+async function editarProducto(id, producto) {
+    const { nombre, marca, descripcion, precio, imagen_url } = producto;
+
+    const resultado = await pool.query(
+        `UPDATE productos
+         SET nombre = $1,
+             marca = $2,
+             descripcion = $3,
+             precio = $4,
+             imagen_url = $5
+         WHERE id = $6 AND activo = TRUE
+         RETURNING *`,
+        [nombre, marca, descripcion || null, precio, imagen_url || null, id]
+    );
+
+    return resultado.rows[0] || null;
+}
+
+// Desactivar un producto sin eliminarlo
+async function desactivarProducto(id) {
+    const resultado = await pool.query(
+        `UPDATE productos
+         SET activo = FALSE
+         WHERE id = $1 AND activo = TRUE
+         RETURNING id, nombre, activo`,
+        [id]
+    );
+
+    return resultado.rows[0] || null;
+}
+
+// Obtener stock de un producto por talle y color
 async function obtenerStockPorProducto(id) {
     const resultado = await pool.query(
         `SELECT
             t.numero AS talle,
+            c.nombre AS color,
+            c.codigo_hex,
             sp.cantidad
          FROM stock_productos sp
          JOIN talles t ON t.id = sp.talle_id
+         JOIN colores c ON c.id = sp.color_id
          WHERE sp.producto_id = $1
-         ORDER BY t.numero`,
+         ORDER BY t.numero, c.nombre`,
         [id]
     );
 
     return resultado.rows;
 }
 
+// Actualizar stock de un producto por talle y color
+async function actualizarStock(id, talle, color, cantidad) {
+    const resultado = await pool.query(
+        `INSERT INTO stock_productos
+            (producto_id, talle_id, color_id, cantidad)
+         SELECT p.id, t.id, c.id, $4
+         FROM productos p
+         CROSS JOIN talles t
+         CROSS JOIN colores c
+         WHERE p.id = $1
+           AND p.activo = TRUE
+           AND t.numero = $2
+           AND c.nombre = $3
+         ON CONFLICT (producto_id, talle_id, color_id)
+         DO UPDATE SET cantidad = EXCLUDED.cantidad
+         RETURNING producto_id, talle_id, color_id, cantidad`,
+        [id, talle, color, cantidad]
+    );
+
+    return resultado.rows[0] || null;
+}
+
 module.exports = {
     obtenerProductos,
     obtenerProductoPorId,
-    obtenerStockPorProducto
+    obtenerStockPorProducto,
+    actualizarStock,
+    crearProducto,
+    editarProducto,
+    desactivarProducto
 };

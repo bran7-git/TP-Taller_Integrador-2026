@@ -1,0 +1,143 @@
+.inicio {
+  width: 100%;
+  background: #fff;
+}
+
+/* Marcas */
+.marcas {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 25px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 20px;
+  overflow-x: auto;
+  background: #fff;
+}
+
+.marcas span {
+  color: #050505;
+  font-size: 19px;
+  font-weight: 900;
+  white-space: nowrap;
+  letter-spacing: -1px;
+}
+
+/* Categorías */
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  padding: 10px 18px;
+}
+
+.categoria-card {
+  min-height: 170px;
+  border-radius: 7px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 15px;
+  background: linear-gradient(135deg, #333, #999);
+}
+
+.categoria-hombres {
+  background: linear-gradient(135deg, #171717, #666);
+}
+
+.categoria-mujeres {
+  background: linear-gradient(135deg, #555, #aaa);
+}
+
+.categoria-ninos {
+  background: linear-gradient(135deg, #ddd, #888);
+}
+
+.categoria-contenido {
+  text-align: right;
+  color: #fff;
+}
+
+.categoria-contenido h2 {
+  color: inherit;
+  font-size: 23px;
+  margin-bottom: 3px;
+}
+
+.categoria-contenido a {
+  font-size: 12px;
+  color: inherit;
+}
+
+/* Combos */
+.seccion-combos {
+  padding: 12px 18px 30px;
+}
+
+.seccion-titulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.seccion-titulo h2 {
+  font-size: 19px;
+}
+
+.seccion-titulo a {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.combos-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.combo-card {
+  min-height: 115px;
+  padding: 15px;
+  background: #f2f2f2;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+}
+
+.combo-card span {
+  color: #777;
+  font-size: 11px;
+}
+
+.combo-card h3 {
+  font-size: 15px;
+}
+
+.combo-card strong {
+  font-size: 12px;
+  color: #ed343b;
+}
+
+/* Adaptación a pantallas pequeñas */
+@media (max-width: 768px) {
+  .marcas {
+    justify-content: flex-start;
+  }
+
+  .categorias {
+    grid-template-columns: 1fr;
+  }
+
+  .categoria-card {
+    min-height: 140px;
+  }
+
+  .combos-grid {
+    grid-template-columns: 1fr;
+  }
+}

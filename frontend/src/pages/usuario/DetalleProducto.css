@@ -1,0 +1,124 @@
+.detalle-producto {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 45px;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 50px 30px 70px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.detalle-imagen {
+    min-height: 480px;
+    background: #f3f3f3;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #777;
+}
+
+.detalle-informacion {
+    padding: 15px 0;
+}
+
+.detalle-marca {
+    color: #777;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.detalle-informacion h1 {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.detalle-descripcion {
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.detalle-precio {
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.detalle-opcion {
+    margin-bottom: 28px;
+}
+
+.detalle-opcion h3 {
+    font-size: 16px;
+    margin-bottom: 14px;
+}
+
+.detalle-talles,
+.detalle-colores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.talle-opcion,
+.color-opcion {
+    border: 1px solid #ddd;
+    background: white;
+    cursor: pointer;
+    border-radius: 5px;
+    padding: 11px 17px;
+}
+
+.talle-opcion.seleccionado,
+.color-opcion.seleccionado {
+    border: 2px solid #ed343b;
+    font-weight: bold;
+}
+
+.color-opcion {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.color-circulo {
+    width: 20px;
+    height: 20px;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+}
+
+.detalle-disponibilidad {
+    margin-top: 25px;
+    padding: 15px;
+    background: #f3f3f3;
+    border-radius: 6px;
+    color: #333;
+}
+
+.sin-stock {
+    color: #ed343b;
+}
+
+.detalle-mensaje,
+.detalle-error {
+    text-align: center;
+    padding: 60px 20px;
+}
+
+.detalle-error {
+    color: #ed343b;
+}
+
+@media (max-width: 768px) {
+    .detalle-producto {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 25px 18px;
+    }
+
+    .detalle-imagen {
+        min-height: 300px;
+    }
+}

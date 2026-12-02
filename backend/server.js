@@ -1,13 +1,26 @@
-
 const express = require("express");
 const cors = require("cors");
+const path = require("path");
+
+require("dotenv").config({
+    path: path.resolve(__dirname, "../.env")
+});
+
+const productosRouter = require("./routes/productos");
+const authRouter = require("./routes/auth");
 
 const app = express();
-const PORT = 3000;
+const PORT = 3001;
 
-// Middlewares
+// Middlewares generales
 app.use(cors());
 app.use(express.json());
+
+// Rutas de autenticación
+app.use("/api/auth", authRouter);
+
+// Rutas de productos
+app.use("/api/productos", productosRouter);
 
 // Ruta principal
 app.get("/", (req, res) => {
@@ -17,7 +30,7 @@ app.get("/", (req, res) => {
     });
 });
 
-// Ruta de prueba del servidor
+// Ruta de prueba
 app.get("/api/health", (req, res) => {
     res.json({
         estado: "ok",
@@ -26,6 +39,6 @@ app.get("/api/health", (req, res) => {
 });
 
 // Iniciar servidor
-app.listen(PORT, () => {
-    console.log(`Servidor iniciado en http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`Servidor iniciado en el puerto ${PORT}`);
 });

@@ -1,12 +1,15 @@
-Dependencias
+
+# Dependencias de Node.js
 node_modules/
 
-Variables privadas
+# Variables privadas
 .env
 .env.*
+
+# Permitir plantillas de ejemplo sin secretos
 !.env.example
 
-Archivos temporales
+# Archivos temporales
 *.log
 .DS_Store
 Thumbs.db
