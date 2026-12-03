@@ -4,10 +4,10 @@ import { Link } from "react-router-dom";
 import { obtenerProductos } from "../../services/productosService";
 import "./Catalogo.css";
 
-function Catalogo({ deporte = "" }) {
+function Catalogo({ deporte = "", marcaFija = "" }) {
     const [productos, setProductos] = useState([]);
     const [busqueda, setBusqueda] = useState("");
-    const [marca, setMarca] = useState("");
+    const [marca, setMarca] = useState(marcaFija);
     const [talle, setTalle] = useState("");
 
     const [favoritos, setFavoritos] = useState(() => {
@@ -36,26 +36,34 @@ function Catalogo({ deporte = "" }) {
     }
 
     useEffect(() => {
-        cargarProductos({ deporte });
-    }, [deporte]);
+        setMarca(marcaFija);
+
+        cargarProductos({
+            deporte,
+            marca: marcaFija,
+        });
+    }, [deporte, marcaFija]);
 
     function buscarProductos(evento) {
         evento.preventDefault();
 
         cargarProductos({
             buscar: busqueda.trim(),
-            marca,
+            marca: marcaFija || marca,
             talle,
-            deporte
+            deporte,
         });
     }
 
     function limpiarFiltros() {
         setBusqueda("");
-        setMarca("");
+        setMarca(marcaFija);
         setTalle("");
 
-        cargarProductos({ deporte });
+        cargarProductos({
+            deporte,
+            marca: marcaFija,
+        });
     }
 
     function alternarFavorito(producto) {
@@ -80,7 +88,13 @@ function Catalogo({ deporte = "" }) {
     return (
         <main className="catalogo">
             <div className="catalogo-encabezado">
-                <h1>{deporte ? `Zapatillas para ${deporte}` : "Todos los productos"}</h1>
+                <h1>
+                    {marcaFija
+                        ? `Productos ${marcaFija}`
+                        : deporte
+                            ? `Zapatillas para ${deporte}`
+                            : "Todos los productos"}
+                </h1>
                 <p>Encontrá tus zapatillas favoritas</p>
             </div>
 
@@ -92,15 +106,22 @@ function Catalogo({ deporte = "" }) {
                     onChange={(evento) => setBusqueda(evento.target.value)}
                 />
 
-                <select
-                    value={marca}
-                    onChange={(evento) => setMarca(evento.target.value)}
-                >
-                    <option value="">Todas las marcas</option>
-                    <option value="Nike">Nike</option>
-                    <option value="Puma">Puma</option>
-                    <option value="Adidas">Adidas</option>
-                </select>
+                {!marcaFija && (
+                    <select
+                        value={marca}
+                        onChange={(evento) => setMarca(evento.target.value)}
+                    >
+                        <option value="">Todas las marcas</option>
+                        <option value="Nike">Nike</option>
+                        <option value="Adidas">Adidas</option>
+                        <option value="Puma">Puma</option>
+                        <option value="New Balance">New Balance</option>
+                        <option value="Converse">Converse</option>
+                        <option value="Vans">Vans</option>
+                        <option value="Reebok">Reebok</option>
+                        <option value="Skechers">Skechers</option>
+                    </select>
+                )}
 
                 <select
                     value={talle}
@@ -137,7 +158,9 @@ function Catalogo({ deporte = "" }) {
 
             {!cargando && !error && productos.length === 0 && (
                 <p className="catalogo-mensaje">
-                    No se encontraron productos.
+                    {marcaFija
+                        ? `Próximamente encontrarás productos de ${marcaFija}.`
+                        : "No se encontraron productos."}
                 </p>
             )}
 
@@ -162,9 +185,8 @@ function Catalogo({ deporte = "" }) {
 
                                     <button
                                         type="button"
-                                        className={`boton-favorito ${
-                                            esFavorito ? "favorito-activo" : ""
-                                        }`}
+                                        className={`boton-favorito ${esFavorito ? "favorito-activo" : ""
+                                            }`}
                                         onClick={() => alternarFavorito(producto)}
                                         aria-label={
                                             esFavorito

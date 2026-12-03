@@ -5,6 +5,7 @@ import {
   Route,
   useParams,
   Navigate,
+  Link,
 } from "react-router-dom";
 
 import Header from "./components/Header";
@@ -12,6 +13,10 @@ import Banner from "./components/Banner";
 import ProductosDestacados from "./components/ProductosDestacados";
 import Ofertas from "./components/Ofertas";
 import Footer from "./components/Footer";
+import converseLogo from "./assets/logos/converse.svg";
+import vansLogo from "./assets/logos/vans.svg";
+import skechersLogo from "./assets/logos/skechers.svg";
+
 
 import Catalogo from "./pages/usuario/Catalogo";
 import DetalleProducto from "./pages/usuario/DetalleProducto";
@@ -71,26 +76,81 @@ function RutaCuentaProtegida({ children }) {
 }
 
 
+
+
+
 function Marcas() {
   const marcas = [
-    "NIKE",
-    "adidas",
-    "PUMA",
-    "NEW BALANCE",
-    "CONVERSE",
-    "VANS",
-    "Reebok",
-    "SKECHERS",
+    {
+      nombre: "Nike",
+      slug: "nike",
+      logo: "https://cdn.simpleicons.org/nike/111111",
+    },
+    {
+      nombre: "Adidas",
+      slug: "adidas",
+      logo: "https://cdn.simpleicons.org/adidas/111111",
+    },
+    {
+      nombre: "Puma",
+      slug: "puma",
+      logo: "https://cdn.simpleicons.org/puma/111111",
+    },
+    {
+      nombre: "New Balance",
+      slug: "new-balance",
+      logo: "https://cdn.simpleicons.org/newbalance/111111",
+    },
+    {
+      nombre: "Converse",
+      slug: "converse",
+      logo: converseLogo,
+    },
+    {
+      nombre: "Vans",
+      slug: "vans",
+      logo: vansLogo,
+    },
+    {
+      nombre: "Reebok",
+      slug: "reebok",
+      logo: "https://cdn.simpleicons.org/reebok/111111",
+    },
+    {
+      nombre: "Skechers",
+      slug: "skechers",
+      logo: skechersLogo,
+    },
   ];
 
   return (
-    <section className="marcas">
+    <section className="marcas" aria-label="Marcas">
       {marcas.map((marca) => (
-        <span key={marca}>{marca}</span>
+        <Link
+          key={marca.nombre}
+          to={`/marcas/${marca.slug}`}
+          className="marca-card"
+          aria-label={`Ver productos ${marca.nombre}`}
+          title={marca.nombre}
+        >
+          {marca.logo ? (
+            <img
+              src={marca.logo}
+              alt={marca.nombre}
+              className="marca-logo"
+            />
+          ) : (
+            <span className="marca-fallback">
+              {marca.nombre}
+            </span>
+          )}
+        </Link>
       ))}
     </section>
   );
 }
+
+
 
 function Combos() {
   return (
@@ -156,6 +216,36 @@ function PaginaCatalogo() {
     <>
       <Header />
       <Catalogo />
+      <Footer />
+    </>
+  );
+}
+
+
+function PaginaMarca() {
+  const { marca } = useParams();
+
+  const marcas = {
+    nike: "Nike",
+    adidas: "Adidas",
+    puma: "Puma",
+    "new-balance": "New Balance",
+    converse: "Converse",
+    vans: "Vans",
+    reebok: "Reebok",
+    skechers: "Skechers",
+  };
+
+  const nombreMarca = marcas[marca];
+
+  if (!nombreMarca) {
+    return <Navigate to="/productos" replace />;
+  }
+
+  return (
+    <>
+      <Header />
+      <Catalogo marcaFija={nombreMarca} />
       <Footer />
     </>
   );
@@ -244,6 +334,7 @@ function App() {
         <Route path="/ofertas" element={<PaginaOfertas />} />
         <Route path="/favoritos" element={<PaginaFavoritos />} />
         <Route path="/producto/:id" element={<PaginaDetalle />} />
+        <Route path="/marcas/:marca" element={<PaginaMarca />} />
 
         <Route path="/login" element={<Login />} />
         <Route path="/registrarse" element={<Registro />} />
