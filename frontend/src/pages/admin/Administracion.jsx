@@ -22,6 +22,7 @@ import "./Administracion.css";
 const secciones = [
     { nombre: "Dashboard", icono: LayoutDashboard },
     { nombre: "Productos", icono: Package },
+    { nombre: "Pedidos", icono: Truck },
     { nombre: "Promociones", icono: Star },
     { nombre: "Usuarios", icono: Users },
     { nombre: "Estadísticas", icono: ChartNoAxesColumn },
@@ -103,6 +104,10 @@ function Administracion() {
 
                     {seccionActiva === "Productos" && (
                         <ProductosAdmin />
+                    )}
+
+                    {seccionActiva === "Pedidos" && (
+                        <PedidosAdmin />
                     )}
 
                     {seccionActiva === "Promociones" && (
@@ -977,6 +982,230 @@ function ProductosAdmin() {
                         </div>
                     </div>
                 </>
+            )}
+        </section>
+    );
+}
+
+
+function PedidosAdmin() {
+    const [pedidos, setPedidos] = useState([]);
+    const [cargando, setCargando] = useState(true);
+    const [error, setError] = useState("");
+    const [mensaje, setMensaje] = useState("");
+    const [actualizandoId, setActualizandoId] = useState(null);
+
+    async function cargarPedidos() {
+        try {
+            setCargando(true);
+            setError("");
+
+            const token = localStorage.getItem("sneakers_token");
+
+            const respuesta = await fetch(
+                "http://localhost:3001/api/pedidos/admin",
+                {
+                    headers: {
+                        Authorization: `Bearer ${token}`
+                    }
+                }
+            );
+
+            const datos = await respuesta.json();
+
+            if (!respuesta.ok) {
+                throw new Error(
+                    datos.error || "No se pudieron cargar los pedidos."
+                );
+            }
+
+            setPedidos(datos.pedidos || []);
+        } catch (error) {
+            setError(error.message);
+        } finally {
+            setCargando(false);
+        }
+    }
+
+    useEffect(() => {
+        cargarPedidos();
+    }, []);
+
+    async function cambiarEstado(pedidoId, nuevoEstado) {
+        const token = localStorage.getItem("sneakers_token");
+
+        try {
+            setActualizandoId(pedidoId);
+            setError("");
+            setMensaje("");
+
+            const respuesta = await fetch(
+                `http://localhost:3001/api/pedidos/${pedidoId}/estado`,
+                {
+                    method: "PATCH",
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        estado: nuevoEstado
+                    })
+                }
+            );
+
+            const datos = await respuesta.json();
+
+            if (!respuesta.ok) {
+                throw new Error(
+                    datos.error || "No se pudo actualizar el estado."
+                );
+            }
+
+            setPedidos((anteriores) =>
+                anteriores.map((pedido) =>
+                    pedido.id === pedidoId
+                        ? { ...pedido, estado: nuevoEstado }
+                        : pedido
+                )
+            );
+
+            setMensaje(`Pedido #${pedidoId} actualizado correctamente.`);
+        } catch (error) {
+            setError(error.message);
+        } finally {
+            setActualizandoId(null);
+        }
+    }
+
+    const estados = [
+        { valor: "pendiente", texto: "Pendiente" },
+        { valor: "en_preparacion", texto: "En preparación" },
+        { valor: "enviado", texto: "En camino" },
+        { valor: "entregado", texto: "Entregado" },
+        { valor: "cancelado", texto: "Cancelado" }
+    ];
+
+    const formatoPrecio = (precio) =>
+        Number(precio || 0).toLocaleString("es-AR", {
+            style: "currency",
+            currency: "ARS",
+            maximumFractionDigits: 0
+        });
+
+    return (
+        <section className="admin-seccion">
+            <div className="admin-seccion-header">
+                <h1>Pedidos</h1>
+
+                <button
+                    className="admin-btn admin-btn-gris"
+                    onClick={cargarPedidos}
+                    disabled={cargando}
+                >
+                    Actualizar lista
+                </button>
+            </div>
+
+            {mensaje && (
+                <p className="admin-mensaje admin-exito">
+                    {mensaje}
+                </p>
+            )}
+
+            {error && (
+                <p className="admin-mensaje admin-error">
+                    {error}
+                </p>
+            )}
+
+            {cargando ? (
+                <p className="admin-mensaje">Cargando pedidos...</p>
+            ) : pedidos.length === 0 ? (
+                <div className="admin-panel">
+                    <p>No hay pedidos registrados.</p>
+                </div>
+            ) : (
+                <div className="admin-pedidos-lista">
+                    {pedidos.map((pedido) => (
+                        <article
+                            className="admin-panel admin-pedido-card"
+                            key={pedido.id}
+                        >
+                            <div className="admin-pedido-header">
+                                <div>
+                                    <h2>Pedido #{pedido.id}</h2>
+                                    <p>
+                                        Usuario ID: {pedido.usuario_id}
+                                    </p>
+                                    <p>
+                                        Fecha:{" "}
+                                        {new Date(
+                                            pedido.fecha_pedido
+                                        ).toLocaleDateString("es-AR")}
+                                    </p>
+                                </div>
+
+                                <strong>
+                                    {formatoPrecio(pedido.total)}
+                                </strong>
+                            </div>
+
+                            <div className="admin-pedido-productos">
+                                <h3>Productos</h3>
+
+                                {pedido.productos.map((producto) => (
+                                    <div
+                                        className="admin-pedido-producto"
+                                        key={producto.id}
+                                    >
+                                        <span>
+                                            {producto.nombre_producto}
+                                            {" · "}
+                                            {producto.marca}
+                                        </span>
+
+                                        <span>
+                                            Talle {producto.talle}
+                                            {" · "}
+                                            {producto.color}
+                                            {" · "}
+                                            Cantidad: {producto.cantidad}
+                                        </span>
+                                    </div>
+                                ))}
+                            </div>
+
+                            <div className="admin-pedido-estado">
+                                <label>
+                                    Estado del pedido
+                                    <select
+                                        value={pedido.estado}
+                                        disabled={actualizandoId === pedido.id}
+                                        onChange={(e) =>
+                                            cambiarEstado(
+                                                pedido.id,
+                                                e.target.value
+                                            )
+                                        }
+                                    >
+                                        {estados.map((estado) => (
+                                            <option
+                                                key={estado.valor}
+                                                value={estado.valor}
+                                            >
+                                                {estado.texto}
+                                            </option>
+                                        ))}
+                                    </select>
+                                </label>
+
+                                {actualizandoId === pedido.id && (
+                                    <small>Actualizando estado...</small>
+                                )}
+                            </div>
+                        </article>
+                    ))}
+                </div>
             )}
         </section>
     );

@@ -1,5 +1,11 @@
 
-import { BrowserRouter, Routes, Route, useParams } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  useParams,
+  Navigate,
+} from "react-router-dom";
 
 import Header from "./components/Header";
 import Banner from "./components/Banner";
@@ -11,10 +17,59 @@ import Catalogo from "./pages/usuario/Catalogo";
 import DetalleProducto from "./pages/usuario/DetalleProducto";
 import Favoritos from "./pages/usuario/Favoritos";
 import Login from "./pages/usuario/Login";
+import MiCuenta from "./pages/usuario/MiCuenta";
+import Registro from "./pages/usuario/Registro";
 import Carrito from "./pages/usuario/Carrito";
+import MisCompras from "./pages/usuario/MisCompras";
+import SeguimientoEnvio from "./pages/usuario/SeguimientoEnvio";
 import Administracion from "./pages/admin/Administracion";
 
 import "./App.css";
+
+// Protege el acceso al panel de administración
+function RutaAdminProtegida({ children }) {
+  const token = localStorage.getItem("sneakers_token");
+  const usuarioGuardado = localStorage.getItem("sneakers_usuario");
+
+  let usuario = null;
+
+  try {
+    usuario = usuarioGuardado ? JSON.parse(usuarioGuardado) : null;
+  } catch {
+    usuario = null;
+  }
+
+  if (!token || !usuario) {
+    return <Navigate to="/login" replace />;
+  }
+
+  if (usuario.rol !== "admin") {
+    return <Navigate to="/" replace />;
+  }
+
+  return children;
+}
+
+
+function RutaCuentaProtegida({ children }) {
+  const token = localStorage.getItem("sneakers_token");
+  const usuarioGuardado = localStorage.getItem("sneakers_usuario");
+
+  let usuario = null;
+
+  try {
+    usuario = usuarioGuardado ? JSON.parse(usuarioGuardado) : null;
+  } catch {
+    usuario = null;
+  }
+
+  if (!token || !usuario) {
+    return <Navigate to="/login" replace />;
+  }
+
+  return children;
+}
+
 
 function Marcas() {
   const marcas = [
@@ -191,8 +246,36 @@ function App() {
         <Route path="/producto/:id" element={<PaginaDetalle />} />
 
         <Route path="/login" element={<Login />} />
+        <Route path="/registrarse" element={<Registro />} />
+        <Route path="/mis-compras" element={<MisCompras />} />
         <Route path="/carrito" element={<PaginaCarrito />} />
-        <Route path="/admin" element={<Administracion />} />
+        <Route
+          path="/seguimiento"
+          element={<SeguimientoEnvio />}
+        />
+
+
+        <Route
+          path="/cuenta"
+          element={
+            <RutaCuentaProtegida>
+              <>
+                <Header />
+                <MiCuenta />
+                <Footer />
+              </>
+            </RutaCuentaProtegida>
+          }
+        />
+
+        <Route
+          path="/admin"
+          element={
+            <RutaAdminProtegida>
+              <Administracion />
+            </RutaAdminProtegida>
+          }
+        />
       </Routes>
     </BrowserRouter>
   );

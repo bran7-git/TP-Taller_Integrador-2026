@@ -1,3 +1,4 @@
+
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
@@ -8,6 +9,7 @@ require("dotenv").config({
 
 const productosRouter = require("./routes/productos");
 const authRouter = require("./routes/auth");
+const pedidosRouter = require("./routes/pedidosRoutes");
 
 const app = express();
 const PORT = 3001;
@@ -21,6 +23,9 @@ app.use("/api/auth", authRouter);
 
 // Rutas de productos
 app.use("/api/productos", productosRouter);
+
+// Rutas de pedidos
+app.use("/api/pedidos", pedidosRouter);
 
 // Ruta principal
 app.get("/", (req, res) => {

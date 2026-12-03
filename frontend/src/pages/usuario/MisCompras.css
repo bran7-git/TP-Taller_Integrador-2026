@@ -1,0 +1,311 @@
+.mis-compras-pagina {
+    width: min(1100px, 92%);
+    margin: 35px auto 70px;
+    min-height: 400px;
+    font-family: Arial, sans-serif;
+    color: #171717;
+}
+
+.mis-compras-migas {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 28px;
+    color: #777;
+    font-size: 13px;
+}
+
+.mis-compras-migas a {
+    color: #777;
+    text-decoration: none;
+}
+
+.mis-compras-migas a:hover {
+    color: #d71920;
+}
+
+.mis-compras-encabezado {
+    margin-bottom: 25px;
+}
+
+.mis-compras-encabezado h1 {
+    margin: 0 0 7px;
+    font-size: 30px;
+}
+
+.mis-compras-encabezado p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+}
+
+.mis-compras-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.mis-compras-pedido {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fff;
+    overflow: hidden;
+}
+
+.mis-compras-pedido-superior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 18px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.mis-compras-pedido-superior>div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mis-compras-fecha {
+    color: #777;
+    font-size: 12px;
+}
+
+.mis-compras-estado {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    background: #eee;
+}
+
+.estado-pendiente {
+    color: #8a5b00;
+    background: #fff1cc;
+}
+
+.estado-en_preparacion {
+    color: #8a5b00;
+    background: #fff1cc;
+}
+
+.estado-enviado {
+    color: #075985;
+    background: #dff3ff;
+}
+
+.estado-entregado {
+    color: #166534;
+    background: #dcfce7;
+}
+
+.estado-cancelado {
+    color: #991b1b;
+    background: #fee2e2;
+}
+
+.mis-compras-pedido-resumen {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 20px;
+}
+
+.mis-compras-productos-resumen {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+}
+
+.mis-compras-producto-mini {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.mis-compras-producto-mini img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    border-radius: 7px;
+    background: #f7f7f7;
+}
+
+.mis-compras-producto-mini div,
+.mis-compras-detalle-producto div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.mis-compras-producto-mini span,
+.mis-compras-detalle-producto span {
+    color: #777;
+    font-size: 12px;
+}
+
+.mis-compras-total {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.mis-compras-total span {
+    color: #777;
+    font-size: 12px;
+}
+
+.mis-compras-total strong {
+    font-size: 20px;
+}
+
+.mis-compras-mas-productos {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+}
+
+.mis-compras-pedido-acciones {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 20px 18px;
+}
+
+.mis-compras-pedido-acciones button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    color: #222;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.mis-compras-pedido-acciones button:hover {
+    border-color: #111;
+    background: #f7f7f7;
+}
+
+.mis-compras-detalle {
+    padding: 20px;
+    border-top: 1px solid #eee;
+    background: #fafafa;
+}
+
+.mis-compras-detalle h3 {
+    margin: 0 0 18px;
+    font-size: 16px;
+}
+
+.mis-compras-detalle-producto {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.mis-compras-detalle-producto img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 6px;
+}
+
+.mis-compras-detalle-producto>strong {
+    margin-left: auto;
+    white-space: nowrap;
+}
+
+.mis-compras-detalle-total {
+    margin-top: 18px;
+    text-align: right;
+    font-size: 16px;
+}
+
+.mis-compras-vacio,
+.mis-compras-mensaje,
+.mis-compras-error {
+    padding: 35px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.mis-compras-vacio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.mis-compras-vacio h2,
+.mis-compras-vacio p {
+    margin: 0;
+}
+
+.mis-compras-vacio p {
+    color: #777;
+    font-size: 14px;
+}
+
+.mis-compras-boton {
+    margin-top: 10px;
+    padding: 12px 20px;
+    border-radius: 6px;
+    background: #111;
+    color: #fff;
+    text-decoration: none;
+}
+
+.mis-compras-boton:hover {
+    background: #333;
+}
+
+.mis-compras-error {
+    color: #b91c1c;
+}
+
+.mis-compras-error a {
+    display: block;
+    margin-top: 12px;
+    color: #111;
+}
+
+@media (max-width: 650px) {
+    .mis-compras-pagina {
+        margin-top: 25px;
+    }
+
+    .mis-compras-pedido-resumen {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .mis-compras-total {
+        width: 100%;
+        text-align: left;
+    }
+
+    .mis-compras-pedido-superior {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .mis-compras-detalle-producto {
+        flex-wrap: wrap;
+    }
+
+    .mis-compras-detalle-producto>strong {
+        width: 100%;
+        margin-left: 85px;
+    }
+}

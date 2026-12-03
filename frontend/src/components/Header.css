@@ -1,4 +1,3 @@
-
 .header {
     position: relative;
     z-index: 100;
@@ -34,7 +33,7 @@
     flex-wrap: wrap;
 }
 
-.header-nav > a,
+.header-nav>a,
 .header-dropdown-trigger {
     color: #222222;
     text-decoration: none;
@@ -43,7 +42,7 @@
     transition: color 0.2s ease;
 }
 
-.header-nav > a:hover,
+.header-nav>a:hover,
 .header-dropdown:hover .header-dropdown-trigger {
     color: #d71920;
 }
@@ -181,12 +180,216 @@
         gap: 14px;
     }
 
-    .header-nav > a,
+    .header-nav>a,
     .header-dropdown-trigger {
         font-size: 12px;
     }
 
     .dropdown-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* MENÚ FLOTANTE DE CUENTA */
+
+.header-account {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.header-account-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #222222;
+    cursor: pointer;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.header-account-trigger:hover {
+    color: #d71920;
+    transform: scale(1.12);
+}
+
+/* CONTENEDOR DEL MENÚ */
+
+.account-menu {
+    position: absolute;
+    top: calc(100% + 15px);
+    right: -45px;
+    width: 285px;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.14);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(8px);
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease,
+        transform 0.2s ease;
+
+    z-index: 300;
+}
+
+/* Mantiene abierto el menú al pasar el cursor */
+
+.header-account:hover .account-menu,
+.header-account:focus-within .account-menu,
+.header-account.cuenta-abierta .account-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+/* DATOS DEL USUARIO */
+
+.account-menu-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 12px;
+}
+
+.account-menu-avatar {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f1f1;
+    border-radius: 50%;
+    color: #222222;
+}
+
+.account-menu-user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.account-menu-user-info strong {
+    color: #222222;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.account-menu-user-info span {
+    color: #777777;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+/* SEPARADOR */
+
+.account-menu-divider {
+    height: 1px;
+    margin: 8px 0;
+    background: #eeeeee;
+}
+
+/* OPCIONES DEL MENÚ */
+
+.account-menu-link {
+    width: 100%;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #222222;
+    text-decoration: none;
+    text-align: left;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.account-menu-link:hover {
+    background: #f3f3f3;
+    color: #d71920;
+}
+
+.account-menu-logout {
+    color: #d71920;
+}
+
+/* USUARIO SIN SESIÓN */
+
+.account-menu-guest {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 15px;
+}
+
+.account-menu-guest strong {
+    color: #222222;
+    font-size: 14px;
+}
+
+.account-menu-guest span {
+    color: #777777;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.account-menu-login,
+.account-menu-register {
+    width: 100%;
+    min-height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 8px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.account-menu-login {
+    background: #000000;
+    color: #ffffff;
+}
+
+.account-menu-login:hover {
+    background: #d71920;
+}
+
+.account-menu-register {
+    border: 1px solid #222222;
+    background: #ffffff;
+    color: #222222;
+}
+
+.account-menu-register:hover {
+    border-color: #d71920;
+    color: #d71920;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+    .account-menu {
+        right: -75px;
+        width: 270px;
     }
 }

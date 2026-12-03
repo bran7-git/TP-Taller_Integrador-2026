@@ -1,0 +1,196 @@
+.seguimiento {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 24px;
+    color: #222;
+}
+
+.seguimiento h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.seguimiento-subtitulo {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.seguimiento-mensaje,
+.seguimiento-error {
+    padding: 20px;
+    text-align: center;
+}
+
+.seguimiento-error {
+    color: #b00020;
+}
+
+.seguimiento-vacio {
+    padding: 40px 20px;
+    text-align: center;
+    background: #f7f7f7;
+    border-radius: 12px;
+}
+
+.seguimiento-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.seguimiento-pedido {
+    padding: 24px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.seguimiento-pedido-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.seguimiento-pedido-header h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+}
+
+.seguimiento-pedido-header p {
+    margin: 0;
+    color: #666;
+}
+
+.seguimiento-estado {
+    padding: 8px 14px;
+    border-radius: 20px;
+    background: #eee;
+    text-transform: capitalize;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.seguimiento-estado.cancelado {
+    background: #ffe5e5;
+    color: #b00020;
+}
+
+.seguimiento-etapas {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.seguimiento-etapa {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    opacity: 0.45;
+}
+
+.seguimiento-etapa.completada {
+    opacity: 1;
+}
+
+.seguimiento-etapa-marca {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #aaa;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.seguimiento-etapa.completada .seguimiento-etapa-marca {
+    background: #222;
+    border-color: #222;
+    color: #fff;
+}
+
+.seguimiento-etapa.actual h3 {
+    font-weight: 700;
+}
+
+.seguimiento-etapa h3 {
+    margin: 4px 0 6px;
+    font-size: 15px;
+}
+
+.seguimiento-etapa p {
+    margin: 0;
+    color: #666;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.seguimiento-productos {
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.seguimiento-productos h3 {
+    margin-bottom: 16px;
+}
+
+.seguimiento-producto {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.seguimiento-producto img {
+    width: 75px;
+    height: 75px;
+    object-fit: contain;
+    background: #f7f7f7;
+    border-radius: 8px;
+}
+
+.seguimiento-producto p {
+    margin: 5px 0;
+    color: #666;
+    font-size: 14px;
+}
+
+.seguimiento-total {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #eee;
+    text-align: right;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.seguimiento-cancelado {
+    margin: 24px 0;
+    color: #b00020;
+    font-weight: 600;
+}
+
+@media (max-width: 700px) {
+    .seguimiento {
+        padding: 24px 16px;
+    }
+
+    .seguimiento-pedido {
+        padding: 16px;
+    }
+
+    .seguimiento-pedido-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .seguimiento-etapas {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+}

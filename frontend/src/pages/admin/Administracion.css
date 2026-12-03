@@ -831,3 +831,125 @@
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+.admin-pedidos-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.admin-pedido-card {
+    padding: 24px;
+}
+
+.admin-pedido-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid #eee;
+}
+
+.admin-pedido-header h2 {
+    margin: 0 0 8px;
+    font-size: 22px;
+}
+
+.admin-pedido-header p {
+    margin: 5px 0;
+    color: #eee;
+    font-size: 14px;
+}
+
+.admin-pedido-header>strong {
+    font-size: 20px;
+}
+
+.admin-pedido-productos {
+    padding: 18px 0;
+}
+
+.admin-pedido-productos h3 {
+    margin: 0 0 12px;
+    font-size: 16px;
+}
+
+.admin-pedido-producto {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.admin-pedido-producto span:last-child {
+    color: #eee;
+    font-size: 14px;
+}
+
+.admin-pedido-estado {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: flex-start;
+}
+
+.admin-pedido-estado label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.admin-pedido-estado select {
+    min-width: 220px;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: white;
+    font: inherit;
+}
+
+.admin-pedido-estado small {
+    color: #eee;
+}
+
+@media (max-width: 600px) {
+    .admin-pedido-header {
+        flex-direction: column;
+    }
+
+    .admin-pedido-estado select {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+/* CORRECCIÓN DE COLORES - SECCIÓN PEDIDOS */
+
+.admin .admin-pedido-card {
+    color: #ffffff;
+}
+
+.admin .admin-pedido-card h2,
+.admin .admin-pedido-card h3,
+.admin .admin-pedido-card strong,
+.admin .admin-pedido-card label {
+    color: #ffffff !important;
+}
+
+.admin .admin-pedido-card p,
+.admin .admin-pedido-card .admin-pedido-producto span {
+    color: #e0e0e0 !important;
+}
+
+.admin .admin-pedido-estado small {
+    color: #cccccc !important;
+}
+
+/* Mantener el selector legible */
+.admin .admin-pedido-estado select {
+    background: #ffffff;
+    color: #222222;
+}

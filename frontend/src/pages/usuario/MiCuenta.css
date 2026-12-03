@@ -1,0 +1,378 @@
+.mi-cuenta-pagina {
+    width: 100%;
+    max-width: 1450px;
+    margin: 0 auto;
+    padding: 25px 5% 60px;
+    font-family: Arial, sans-serif;
+    color: #111111;
+    min-height: 60vh;
+}
+
+.mi-cuenta-migas {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 25px;
+    color: #777777;
+    font-size: 12px;
+}
+
+.mi-cuenta-migas a {
+    color: #777777;
+    text-decoration: none;
+}
+
+.mi-cuenta-migas a:hover {
+    color: #d71920;
+}
+
+/* ESTRUCTURA PRINCIPAL */
+
+.mi-cuenta-layout {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 35px;
+    align-items: start;
+}
+
+/* MENÚ LATERAL */
+
+.mi-cuenta-sidebar {
+    display: flex;
+    flex-direction: column;
+    min-height: 350px;
+    border: 1px solid #d7d7d7;
+    border-radius: 7px;
+    background: #f7f7f7;
+    overflow: hidden;
+}
+
+.mi-cuenta-menu {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+}
+
+.mi-cuenta-menu-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 42px;
+    padding: 10px 12px;
+    border-radius: 5px;
+    color: #111111;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.mi-cuenta-menu-item.activo {
+    background: #000000;
+    color: #ffffff;
+}
+
+.mi-cuenta-menu-item.deshabilitado {
+    color: #777777;
+    cursor: default;
+}
+
+.mi-cuenta-menu-item small {
+    margin-left: auto;
+    font-size: 9px;
+    color: #999999;
+    text-align: right;
+}
+
+.mi-cuenta-cerrar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 50px;
+    margin-top: auto;
+    padding: 12px 20px;
+    border: none;
+    border-top: 1px solid #dddddd;
+    background: transparent;
+    color: #111111;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.mi-cuenta-cerrar:hover {
+    background: #eeeeee;
+    color: #d71920;
+}
+
+/* CONTENIDO */
+
+.mi-cuenta-contenido {
+    min-width: 0;
+}
+
+.mi-cuenta-titulo {
+    margin-bottom: 20px;
+}
+
+.mi-cuenta-titulo h1 {
+    margin: 0 0 6px;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.mi-cuenta-titulo p {
+    margin: 0;
+    color: #777777;
+    font-size: 13px;
+}
+
+/* TARJETA DE DATOS */
+
+.mi-cuenta-card {
+    padding: 22px;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.04);
+}
+
+.mi-cuenta-perfil {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.mi-cuenta-avatar {
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #dddddd;
+    border-radius: 50%;
+    background: #f2f2f2;
+    color: #777777;
+}
+
+.mi-cuenta-perfil-datos {
+    min-width: 0;
+}
+
+.mi-cuenta-perfil-datos h2 {
+    margin: 0 0 5px;
+    font-size: 18px;
+}
+
+.mi-cuenta-perfil-datos p {
+    margin: 0;
+    color: #777777;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.mi-cuenta-etiqueta {
+    margin-left: auto;
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: #f1f1f1;
+    color: #444444;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.mi-cuenta-separador {
+    height: 1px;
+    margin: 20px 0;
+    background: #eeeeee;
+}
+
+.mi-cuenta-card h3 {
+    margin: 0 0 15px;
+    font-size: 15px;
+}
+
+/* CAMPOS */
+
+.mi-cuenta-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.mi-cuenta-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.mi-cuenta-campo label {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.mi-cuenta-input-con-icono {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.mi-cuenta-input-con-icono input {
+    width: 100%;
+    height: 39px;
+    padding: 0 35px 0 12px;
+    border: 1px solid #dddddd;
+    border-radius: 5px;
+    outline: none;
+    background: #f5f5f5;
+    color: #555555;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+}
+
+.mi-cuenta-input-con-icono svg {
+    position: absolute;
+    right: 12px;
+    color: #777777;
+}
+
+/* AVISO */
+
+.mi-cuenta-aviso {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+    padding: 12px;
+    border: 1px solid #d9eaf1;
+    border-radius: 5px;
+    background: #eef8fc;
+    color: #345767;
+}
+
+.mi-cuenta-aviso svg {
+    flex-shrink: 0;
+}
+
+.mi-cuenta-aviso p {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* SIN SESIÓN */
+
+.cuenta-sin-sesion {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 50vh;
+    padding: 30px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+}
+
+.cuenta-sin-sesion h1 {
+    margin-bottom: 10px;
+    font-size: 26px;
+}
+
+.cuenta-sin-sesion p {
+    margin-bottom: 20px;
+    color: #777777;
+}
+
+.cuenta-boton-principal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 25px;
+    border-radius: 5px;
+    background: #000000;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.cuenta-boton-principal:hover {
+    background: #d71920;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .mi-cuenta-layout {
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .mi-cuenta-card {
+        padding: 18px;
+    }
+
+    .mi-cuenta-etiqueta {
+        display: none;
+    }
+}
+
+@media (max-width: 650px) {
+    .mi-cuenta-pagina {
+        padding: 20px 15px 40px;
+    }
+
+    .mi-cuenta-layout {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .mi-cuenta-sidebar {
+        min-height: auto;
+    }
+
+    .mi-cuenta-menu {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+    }
+
+    .mi-cuenta-menu-item {
+        min-height: 40px;
+        padding: 9px;
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .mi-cuenta-menu-item small {
+        display: none;
+    }
+
+    .mi-cuenta-cerrar {
+        margin-top: 0;
+    }
+
+    .mi-cuenta-titulo h1 {
+        font-size: 25px;
+    }
+
+    .mi-cuenta-campos {
+        grid-template-columns: 1fr;
+    }
+
+    .mi-cuenta-perfil {
+        gap: 12px;
+    }
+
+    .mi-cuenta-avatar {
+        width: 50px;
+        height: 50px;
+    }
+
+    .mi-cuenta-perfil-datos h2 {
+        font-size: 15px;
+    }
+}

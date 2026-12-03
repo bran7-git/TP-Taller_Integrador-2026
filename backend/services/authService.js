@@ -1,3 +1,4 @@
+
 const pool = require("../db/database");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
@@ -61,6 +62,53 @@ async function iniciarSesion(email, password) {
     };
 }
 
+async function registrarUsuario(nombre, email, password) {
+    // Verificar si el correo ya está registrado
+    const usuarioExistente = await pool.query(
+        "SELECT id FROM usuarios WHERE email = $1",
+        [email]
+    );
+
+    if (usuarioExistente.rows.length > 0) {
+        const error = new Error("Ese correo ya está registrado");
+        error.code = "EMAIL_EXISTS";
+        throw error;
+    }
+
+    // Obtener el rol cliente
+    const resultadoRol = await pool.query(
+        "SELECT id FROM roles WHERE nombre = 'cliente'"
+    );
+
+    if (resultadoRol.rows.length === 0) {
+        throw new Error("No se encontró el rol cliente en la base de datos");
+    }
+
+    const rolClienteId = resultadoRol.rows[0].id;
+
+    // Encriptar la contraseña
+    const passwordHash = await bcrypt.hash(password, 10);
+
+    // Crear el usuario como cliente activo
+    const resultado = await pool.query(
+        `
+        INSERT INTO usuarios (
+            nombre,
+            email,
+            password_hash,
+            rol_id,
+            activo
+        )
+        VALUES ($1, $2, $3, $4, TRUE)
+        RETURNING id, nombre, email
+        `,
+        [nombre, email, passwordHash, rolClienteId]
+    );
+
+    return resultado.rows[0];
+}
+
 module.exports = {
-    iniciarSesion
+    iniciarSesion,
+    registrarUsuario
 };
