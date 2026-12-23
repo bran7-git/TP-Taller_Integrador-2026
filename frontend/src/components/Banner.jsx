@@ -10,6 +10,30 @@ function Banner() {
                 alt="Nueva colección Sneakers"
                 className="banner-image"
             />
+
+            <div className="banner-overlay">
+                <div className="banner-content">
+                    <span className="banner-subtitle">
+                        NUEVA TEMPORADA
+                    </span>
+
+                    <h1 className="banner-title">
+                        Encontrá tu
+                        <br />
+                        próximo par favorito
+                    </h1>
+
+                    <p>
+                        Estilo, comodidad y las mejores marcas
+                        para cada historia.
+                    </p>
+
+                    <a href="#novedades" className="banner-button">
+                        DESCUBRÍ LA COLECCIÓN
+                        <span>→</span>
+                    </a>
+                </div>
+            </div>
         </section>
     );
 }

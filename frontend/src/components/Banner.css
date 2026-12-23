@@ -1,19 +1,149 @@
 .banner {
+    position: relative;
     width: 100%;
+    height: 430px;
     overflow: hidden;
-    background-color: #ffffff;
+    background-color: #171717;
 }
 
+/* Imagen de fondo */
 .banner-image {
-    display: block;
+    position: absolute;
+    inset: 0;
     width: 100%;
-    height: auto;
-    object-fit: contain;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
 }
 
+/* Capa oscura para que el texto se lea */
+.banner-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    background: linear-gradient(90deg,
+            rgba(0, 0, 0, 0.75) 0%,
+            rgba(0, 0, 0, 0.45) 45%,
+            rgba(0, 0, 0, 0.05) 100%);
+}
+
+/* Contenido */
+.banner-content {
+    max-width: 620px;
+    color: #ffffff;
+}
+
+.banner-subtitle {
+    display: inline-block;
+    margin-bottom: 18px;
+    color: #e31b23;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 3px;
+}
+
+.banner-content h1 {
+    margin: 0;
+    font-size: clamp(34px, 4.5vw, 64px);
+    line-height: 1.08;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.banner-content p {
+    max-width: 460px;
+    margin: 22px 0 30px;
+    color: #eeeeee;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* Botón */
+.banner-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 24px;
+    background-color: #e31b23;
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.banner-button span {
+    font-size: 20px;
+}
+
+.banner-button:hover {
+    background-color: #b9151c;
+    transform: translateY(-2px);
+}
+
+/* Tablet */
 @media (max-width: 768px) {
-    .banner-image {
-        width: 100%;
-        height: auto;
+    .banner {
+        height: 360px;
     }
+
+    .banner-overlay {
+        padding: 0 6%;
+        background: linear-gradient(90deg,
+                rgba(0, 0, 0, 0.75),
+                rgba(0, 0, 0, 0.25));
+    }
+
+    .banner-content h1 {
+        font-size: clamp(30px, 6vw, 46px);
+    }
+
+    .banner-content p {
+        font-size: 16px;
+        max-width: 380px;
+    }
+}
+
+/* Celulares */
+@media (max-width: 480px) {
+    .banner {
+        height: 320px;
+    }
+
+    .banner-overlay {
+        padding: 0 20px;
+    }
+
+    .banner-subtitle {
+        margin-bottom: 12px;
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .banner-content h1 {
+        font-size: 32px;
+    }
+
+    .banner-content p {
+        margin: 16px 0 22px;
+        font-size: 14px;
+    }
+
+    .banner-button {
+        padding: 13px 16px;
+        gap: 12px;
+        font-size: 12px;
+    }
+}
+
+.banner-title {
+    font-size: clamp(2.8rem, 4.5vw, 5rem);
+    line-height: 1.05;
+    color: #ffffff;
+    opacity: 1;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
