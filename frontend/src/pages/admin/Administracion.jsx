@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import {
     LayoutDashboard,
@@ -280,12 +279,13 @@ function ProductosAdmin() {
     const [stockGuardando, setStockGuardando] = useState("");
 
     const [formulario, setFormulario] = useState({
-        nombre: "",
-        marca: "",
-        precio: "",
-        descripcion: "",
-        imagen_url: "",
-    });
+    nombre: "",
+    marca: "",
+    precio: "",
+    descripcion: "",
+    imagen_url: "",
+    deporte: "",
+});
 
     useEffect(() => {
         let activo = true;
@@ -371,22 +371,21 @@ function ProductosAdmin() {
 
 
     function editarProducto(producto) {
-        setProductoEditando(producto);
+    setProductoEditando(producto);
 
-        setFormulario({
-            nombre: producto.nombre || "",
-            marca: producto.marca || "",
-            precio: producto.precio ?? "",
-            descripcion: producto.descripcion || "",
-            imagen_url: producto.imagen_url || "",
-        });
+    setFormulario({
+        nombre: producto.nombre || "",
+        marca: producto.marca || "",
+        precio: producto.precio ?? "",
+        descripcion: producto.descripcion || "",
+        imagen_url: producto.imagen_url || "",
+        deporte: producto.deporte || "",
+    });
 
-        setError("");
-        setMensaje("");
-        setMostrarFormulario(true);
-    }
-
-
+    setError("");
+    setMensaje("");
+    setMostrarFormulario(true);
+}
     async function guardarProducto(e) {
         e.preventDefault();
 
@@ -415,12 +414,13 @@ function ProductosAdmin() {
                         Authorization: `Bearer ${token}`,
                     },
                     body: JSON.stringify({
-                        nombre: formulario.nombre.trim(),
-                        marca: formulario.marca.trim(),
-                        precio: Number(formulario.precio),
-                        descripcion: formulario.descripcion.trim(),
-                        imagen_url: formulario.imagen_url.trim(),
-                    }),
+                    nombre: formulario.nombre.trim(),
+                    marca: formulario.marca.trim(),
+                    precio: Number(formulario.precio),
+                    descripcion: formulario.descripcion.trim(),
+                    imagen_url: formulario.imagen_url.trim(),
+                    deporte: formulario.deporte || null,
+                }),
                 }
             );
 
@@ -648,12 +648,13 @@ function ProductosAdmin() {
                             setProductoEditando(null);
 
                             setFormulario({
-                                nombre: "",
-                                marca: "",
-                                precio: "",
-                                descripcion: "",
-                                imagen_url: "",
-                            });
+                            nombre: "",
+                            marca: "",
+                            precio: "",
+                            descripcion: "",
+                            imagen_url: "",
+                            deporte: "",
+                        });
 
                             setMensaje("");
                             setError("");
@@ -738,6 +739,30 @@ function ProductosAdmin() {
                             </label>
 
                             <label className="admin-form-descripcion">
+                              <label>
+                                  Deporte / categoría
+                                  <select
+                                      name="deporte"
+                                      value={formulario.deporte}
+                                      onChange={actualizarCampo}
+                                  >
+                                      <option value="">Sin categoría (producto urbano)</option>
+                                      <option value="Básquet">Básquet</option>
+                                      <option value="Fútbol">Fútbol</option>
+                                      <option value="Gym">Gym</option>
+                                      <option value="Ping Pong">Ping Pong</option>
+                                      <option value="Ciclismo">Ciclismo</option>
+                                      <option value="Tenis">Tenis</option>
+                                      <option value="Boxeo">Boxeo</option>
+                                      <option value="Rugby">Rugby</option>
+                                      <option value="Handball">Handball</option>
+                                      <option value="Hockey">Hockey</option>
+                                      <option value="Golf">Golf</option>
+                                      <option value="Running">Running</option>
+                                      <option value="Vóley">Vóley</option>
+                                      <option value="Pádel">Pádel</option>
+                                  </select>
+                              </label>
                                 Descripción
                                 <textarea
                                     name="descripcion"
@@ -901,6 +926,7 @@ function ProductosAdmin() {
                                             <th>Img</th>
                                             <th>Nombre</th>
                                             <th>Marca</th>
+                                            <th>Deporte</th>
                                             <th>Precio</th>
                                             <th>Stock</th>
                                             <th>Acciones</th>
@@ -932,6 +958,7 @@ function ProductosAdmin() {
 
                                                     <td>{producto.nombre}</td>
                                                     <td>{producto.marca || "-"}</td>
+                                                    <td>{producto.deporte || "Sin categoría"}</td>
                                                     <td>{formatoPrecio(producto.precio)}</td>
                                                     <td>{producto.stockTotal}</td>
 
