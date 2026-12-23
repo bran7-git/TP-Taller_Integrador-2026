@@ -284,13 +284,14 @@ async function editarProducto(req, res) {
             return;
         }
 
-        const producto = {
-            nombre: req.body.nombre.trim(),
-            marca: req.body.marca.trim(),
-            descripcion: req.body.descripcion?.trim() || null,
-            precio: Number(req.body.precio),
-            imagen_url: req.body.imagen_url?.trim() || null
-        };
+       const producto = {
+        nombre: req.body.nombre.trim(),
+        marca: req.body.marca.trim(),
+        descripcion: req.body.descripcion?.trim() || null,
+        precio: Number(req.body.precio),
+        imagen_url: req.body.imagen_url?.trim() || null,
+        deporte: req.body.deporte || null
+    };
 
         const resultado =
             await productosService.editarProducto(id, producto);
