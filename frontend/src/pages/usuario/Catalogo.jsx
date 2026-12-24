@@ -1,19 +1,30 @@
-import { useEffect, useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { obtenerProductos } from "../../services/productosService";
 import "./Catalogo.css";
 
-function Catalogo({ deporte = "", marcaFija = "", genero = "" }) {
+function Catalogo({
+    deporte = "",
+    marcaFija = "",
+    genero = "",
+    modoBusqueda = false
+}) {  
     const [productos, setProductos] = useState([]);
     const [busqueda, setBusqueda] = useState("");
     const [marca, setMarca] = useState(marcaFija);
     const [talle, setTalle] = useState("");
+    const inputBusquedaRef = useRef(null);
     const [favoritos, setFavoritos] = useState(() => {
         try { return JSON.parse(localStorage.getItem("favoritos") || "[]"); }
         catch { return []; }
     });
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
+    useEffect(() => {
+    if (modoBusqueda) {
+        inputBusquedaRef.current?.focus();
+    }
+}, [modoBusqueda]);
 
     async function cargarProductos(filtros = {}) {
         try {
@@ -69,7 +80,7 @@ function Catalogo({ deporte = "", marcaFija = "", genero = "" }) {
                 <p>Encontrá tus zapatillas favoritas</p>
             </div>
             <form className="catalogo-filtros" onSubmit={buscarProductos}>
-                <input type="text" placeholder="Buscar zapatillas..." value={busqueda} onChange={e => setBusqueda(e.target.value)} />
+                <input ref={inputBusquedaRef} type="text" placeholder="Buscar zapatillas..." value={busqueda} onChange={e => setBusqueda(e.target.value)} />
                 {!marcaFija && (
                     <select value={marca} onChange={e => setMarca(e.target.value)}>
                         <option value="">Todas las marcas</option>

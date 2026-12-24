@@ -98,7 +98,15 @@ function Inicio() {
 }
 
 function PaginaOfertas() { return <><Header /><Ofertas /><Footer /></>; }
-function PaginaCatalogo({ genero = "" }) { return <><Header /><Catalogo genero={genero} /><Footer /></>; }
+function PaginaCatalogo({ genero = "", modoBusqueda = false }) {
+    return (
+        <>
+            <Header />
+            <Catalogo genero={genero} modoBusqueda={modoBusqueda} />
+            <Footer />
+        </>
+    );
+}
 
 function PaginaMarca() {
   const { marca } = useParams();
@@ -125,6 +133,7 @@ function App() {
       <Routes>
         <Route path="/" element={<Inicio />} />
         <Route path="/productos" element={<PaginaCatalogo />} />
+        <Route path="/buscar" element={<PaginaCatalogo modoBusqueda={true} />} />  
         <Route path="/hombres" element={<PaginaCatalogo genero="Hombre" />} />
         <Route path="/mujeres" element={<PaginaCatalogo genero="Mujer" />} />
         <Route path="/ninos" element={<PaginaCatalogo genero="Niño" />} />
